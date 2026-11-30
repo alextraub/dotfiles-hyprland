@@ -100,6 +100,11 @@ bind(
   locked_repeating
 )
 
+-- Media, through the qs shell's media service (the player it shows in the bar)
+bind({ "XF86AudioPlay", "XF86AudioPause" }, hl.dsp.exec_cmd("qs ipc call media togglePlaying"), locked)
+bind("XF86AudioNext", hl.dsp.exec_cmd("qs ipc call media next"), locked)
+bind("XF86AudioPrev", hl.dsp.exec_cmd("qs ipc call media previous"), locked)
+
 -- Log out to the SDDM greeter, closing apps gracefully first
 bind(vars.kbLogout, hl.dsp.exec_cmd("hyprshutdown"))
 
