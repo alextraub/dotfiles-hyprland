@@ -1,10 +1,8 @@
 local vars = require("variables")
 
 hl.on("hyprland.start", function()
-  -- Keyring and auth
+  -- Keyring (the polkit agent is part of the qs shell)
   hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
-  -- reset-failed: a Hyprland restart can leave it start-limit-hit
-  hl.exec_cmd("systemctl --user reset-failed hyprpolkitagent; systemctl --user start hyprpolkitagent")
 
   -- Auto delete trash 30 days old
   hl.exec_cmd("trash-empty 30")
