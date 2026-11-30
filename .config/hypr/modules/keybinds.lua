@@ -88,6 +88,18 @@ bind(
   locked_repeating
 )
 
+-- Brightness of the focused monitor, through the qs shell's brightness service
+bind(
+  { vars.kbBrightnessUp, "XF86MonBrightnessUp" },
+  hl.dsp.exec_cmd("qs ipc call brightness adjust " .. vars.brightnessStep),
+  locked_repeating
+)
+bind(
+  { vars.kbBrightnessDown, "XF86MonBrightnessDown" },
+  hl.dsp.exec_cmd("qs ipc call brightness adjust -" .. vars.brightnessStep),
+  locked_repeating
+)
+
 -- Log out to the SDDM greeter, closing apps gracefully first
 bind(vars.kbLogout, hl.dsp.exec_cmd("hyprshutdown"))
 

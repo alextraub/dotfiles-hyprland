@@ -45,6 +45,7 @@ return {
   -- Misc
   volumeStep                 = 10,
   volumeMax                  = 100,
+  brightnessStep             = 10, -- Percent per press; external monitors over DDC/CI (the qs module)
   cursorTheme                = "Sweet-cursors", -- Folder name from the AUR sweet-cursors-git package
   cursorSize                 = 24,
   sleepCmd                   = "systemctl suspend-then-hibernate",
@@ -86,6 +87,8 @@ return {
   -- Utilities
   kbColorPicker              = "SUPER + SHIFT + C", -- Copies the clicked pixel's hex code
   kbVolumeMute               = "SUPER + SHIFT + M",
+  kbBrightnessDown           = "SUPER + F1", -- The focused monitor
+  kbBrightnessUp             = "SUPER + F2",
   kbSleep                    = "SUPER + SHIFT + L",
   kbLogout                   = { "SUPER + SHIFT + E", "CTRL + ALT + Delete" }, -- Back to the SDDM greeter
   kbReadSelection            = "SUPER + T", -- Reads the selected text aloud; again to stop,
