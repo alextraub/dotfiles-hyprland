@@ -29,4 +29,8 @@ hl.on("hyprland.start", function()
 
   -- Wallpaper daemon
   hl.exec_cmd("awww-daemon")
+
+  -- Desktop shell (the qs module). QS_CONFIG_PATH from modules/env.lua points it at the real files.
+  -- Without Quickshell or the qs module this fails quietly and the session runs without it
+  hl.exec_cmd("qs -d")
 end)

@@ -2,7 +2,7 @@
 
 Stowing this package links `~/.config/hypr/{hyprland.lua,variables.lua,wal.lua,modules,scripts,hypridle.conf,hyprpaper.conf,.luarc.json}` and `~/.config/wal/post-wal.d/hyprland.sh`. Install the following first.
 
-`hyprland.lua` sets the monitors and loads `modules/`. Settings and keybinds that those modules read live in `variables.lua`. Colors come from pywal16 through `wal.lua`. No desktop shell runs, so there is no bar, notification daemon or lock bind. Apps below are the ones `variables.lua` and `modules/autostarts.lua` pick; if you change one there, install that instead.
+`hyprland.lua` sets the monitors and loads `modules/`. Settings and keybinds that those modules read live in `variables.lua`. Colors come from pywal16 through `wal.lua`. The desktop shell is the `qs` module (optional, below); until it covers them, there is no notification daemon or lock bind. Apps below are the ones `variables.lua` and `modules/autostarts.lua` pick; if you change one there, install that instead.
 
 ## Required
 
@@ -51,11 +51,12 @@ NO_AT_BRIDGE=1 yay -S --removemake sweet-cursors-git   # long Inkscape build, se
 | piper-tts + a voice, wl-clipboard | `scripts/tts-selection.sh` on `SUPER + T` (`modules/keybinds.lua`) reads the selected text (the primary selection, which needs `middle_click_paste = true` in `modules/misc.lua`) aloud through `pw-play`, and stops when pressed again. The voice defaults to `~/.local/share/piper/en_US-lessac-medium.onnx` (plus its `.onnx.json`); set `TTS_VOICE` / `TTS_SPEED` to change it. AUR on Arch (`piper-tts-bin`) | https://github.com/rhasspy/piper |
 | hyprshot (pulls in grim, slurp, jq, wl-clipboard), hyprpicker | Screenshot binds in `modules/keybinds.lua`: `Print` (region), `ALT + Print` (active window) and `CTRL + Print` (monitor under the cursor) copy to the clipboard (`kbScreenshot*` in `variables.lua`). With `SHIFT` added they also save to `screenshotDir` (`~/Pictures/Screenshots`) as `Screenshot YYYY-MM-DD HH:MM:SS.png`. hyprpicker freezes the screen during region selection | https://github.com/Gustash/Hyprshot |
 | hyprpicker, wl-clipboard | `SUPER + SHIFT + C` (`kbColorPicker` in `variables.lua`) runs `hyprpicker -a -r`: click a pixel to copy its hex code to the clipboard, Escape cancels. Also used by hyprshot to freeze the screen | https://github.com/hyprwm/hyprpicker |
+| Quickshell and the `qs` module | `qs -d` in `modules/autostarts.lua` starts the desktop shell. `modules/env.lua` sets `QS_CONFIG_PATH` to the real folder behind `~/.config/quickshell/shell.qml`, so Quickshell's hot reload sees editor saves (see `qs/DEPENDENCIES.md`). Without the `qs` module the variable is not set and `qs -d` fails quietly | https://quickshell.org/docs/ |
 | hyprpaper | Only `hyprpaper.conf` (`splash = false`) refers to it; it is not autostarted, awww sets the wallpaper instead | https://wiki.hypr.land/Hypr-Ecosystem/hyprpaper/ |
 
 ```sh
 # Arch / CachyOS
-sudo pacman -S --needed trash-cli bluez-utils qt5-wayland qt6-wayland gvfs hyprpaper wl-clipboard hyprshot hyprpicker
+sudo pacman -S --needed trash-cli bluez-utils qt5-wayland qt6-wayland gvfs hyprpaper wl-clipboard hyprshot hyprpicker quickshell
 yay -S pipeweaver piper-tts-bin   # AUR, or any AUR helper
 v=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx
 mkdir -p ~/.local/share/piper && curl -fL "$v" -o ~/.local/share/piper/en_US-lessac-medium.onnx \

@@ -14,6 +14,15 @@ hl.env("SDL_VIDEODRIVER", "wayland,x11,windows")
 hl.env("CLUTTER_BACKEND", "wayland")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
+-- Quickshell: run from the real files behind the stow links. Its hot reload misses editor
+-- saves (write to a temp file, then rename) made through per-file symlinks. Resolved from the
+-- link so the dotfiles path stays free; skipped when the qs module isn't stowed.
+local qsLink = os.getenv("HOME") .. "/.config/quickshell/shell.qml"
+local qsShell = io.popen("readlink -e '" .. qsLink .. "'"):read("*l")
+if qsShell then
+  hl.env("QS_CONFIG_PATH", qsShell:match("(.*)/"))
+end
+
 -- XDG specifications
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
