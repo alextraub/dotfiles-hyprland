@@ -1,17 +1,19 @@
--- pywal16's colors, read from ~/.cache/wal/colors.json. Each key is background,
--- foreground, cursor or color0..color15, as "rrggbb" without the "#". Read by
--- variables.lua and modules/misc.lua. This package's ~/.config/wal/post-wal.d/hyprland.sh
--- hook runs `hyprctl reload` after every wal, so Hyprland picks up new colors. Until wal
--- has run, or without pywal16, the keys used fall back to the colors below.
+-- pywal16's colors, read from the qs shell's colors file, ~/.config/quickshell/colors.json,
+-- which the qs module writes on every wal run. Each key is background, foreground, cursor
+-- or color0..color15, as "rrggbb" without the "#". Read by variables.lua and
+-- modules/misc.lua. This package's ~/.config/wal/post-wal.d/hyprland.sh hook runs
+-- `hyprctl reload` after every wal, so Hyprland picks up new colors. Until the file exists
+-- (wal hasn't run, or the qs module isn't stowed), the keys used fall back to the colors
+-- below.
 
-local cache = os.getenv("XDG_CACHE_HOME") or (os.getenv("HOME") .. "/.cache")
+local config = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
 local colors = {}
 
-local f = io.open(cache .. "/wal/colors.json", "r")
+local f = io.open(config .. "/quickshell/colors.json", "r")
 if f then
   local raw = f:read("*a")
   f:close()
-  -- colors.json is flat "name": "#rrggbb" pairs inside "special" and "colors"
+  -- flat "name": "#rrggbb" pairs
   for name, hex in raw:gmatch('"(%w+)"%s*:%s*"#(%x%x%x%x%x%x)"') do
     colors[name] = hex:lower()
   end

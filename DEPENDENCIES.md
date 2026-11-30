@@ -77,7 +77,7 @@ find /usr/share/icons ~/.local/share/icons ~/.icons -maxdepth 1 -name Sweet-curs
 - The two desk monitors are named by their `desc:` strings in `hyprland.lua` (modes and positions) and in `DEFAULT` in `modules/roles.lua` (which one is main, holding workspaces 1-5, and which is side, holding 6-10). Change both on another machine; any other monitor gets its preferred mode.
 - `SUPER + SHIFT + Tab` swaps the screens' roles for the rest of the session. The swap is saved in `~/.local/state/hypr/monitor-roles.json` so it survives `hyprctl reload`, and a fresh login undoes it.
 - `modules/env.lua` sets NVIDIA's G-Sync / VRR variables (`__GL_GSYNC_ALLOWED`, `__GL_VRR_ALLOWED`); they do nothing on other GPUs.
-- Colors are pywal16's, read from `~/.cache/wal/colors.json` by `wal.lua`, which falls back to a few built-in colors until `wal` has run.
+- Colors are pywal16's, read by `wal.lua` from the qs shell's colors file, `~/.config/quickshell/colors.json`, which the `qs` module writes on every `wal` run. Until that file exists (wal hasn't run, or `qs` isn't stowed), `wal.lua` falls back to a few built-in colors.
 - In a running session, apply changes with:
 
   ```sh
