@@ -1,4 +1,5 @@
 local vars = require("variables")
+local logout = require("modules.logout")
 
 -- Flags
 local locked           = { locked = true }
@@ -105,8 +106,8 @@ bind({ "XF86AudioPlay", "XF86AudioPause" }, hl.dsp.exec_cmd("qs ipc call media t
 bind("XF86AudioNext", hl.dsp.exec_cmd("qs ipc call media next"), locked)
 bind("XF86AudioPrev", hl.dsp.exec_cmd("qs ipc call media previous"), locked)
 
--- Log out to the SDDM greeter, closing apps gracefully first
-bind(vars.kbLogout, hl.dsp.exec_cmd("hyprshutdown"))
+-- Log out to the SDDM greeter, closing apps gracefully first (modules/logout.lua)
+bind(vars.kbLogout, logout.logout)
 
 -- Lock, through the qs shell's lock screen
 bind(vars.kbLock, hl.dsp.exec_cmd("qs ipc call lock lock"))
