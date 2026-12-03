@@ -108,6 +108,9 @@ bind("XF86AudioPrev", hl.dsp.exec_cmd("qs ipc call media previous"), locked)
 -- Log out to the SDDM greeter, closing apps gracefully first
 bind(vars.kbLogout, hl.dsp.exec_cmd("hyprshutdown"))
 
+-- Lock, through the qs shell's lock screen
+bind(vars.kbLock, hl.dsp.exec_cmd("qs ipc call lock lock"))
+
 -- Sleep
 bind(vars.kbSleep, hl.dsp.exec_cmd(vars.sleepCmd), locked)
 

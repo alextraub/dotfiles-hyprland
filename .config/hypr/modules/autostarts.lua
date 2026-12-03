@@ -15,9 +15,6 @@ hl.on("hyprland.start", function()
   -- Forward bluetooth media commands to MPRIS
   hl.exec_cmd("mpris-proxy")
 
-  -- Idle: screen off after 5 minutes (hypridle.conf)
-  hl.exec_cmd("hypridle")
-
   -- Launcher. Vicinae aborts at startup without a Secret Service on D-Bus, so wait for
   -- gnome-keyring (started above, unlocked by SDDM's pam_gnome_keyring) to claim the name first
   hl.exec_cmd("until busctl --user status org.freedesktop.secrets >/dev/null 2>&1; do sleep 0.2; done; vicinae server")

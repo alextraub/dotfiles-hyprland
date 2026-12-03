@@ -48,7 +48,7 @@ return {
   brightnessStep             = 10, -- Percent per press; external monitors over DDC/CI (the qs module)
   cursorTheme                = "Sweet-cursors", -- Folder name from the AUR sweet-cursors-git package
   cursorSize                 = 24,
-  sleepCmd                   = "systemctl suspend-then-hibernate",
+  sleepCmd                   = "qs ipc call sleep suspend", -- Fades out, then suspends without locking
 
   ------------------
   ---- KEYBINDS ----
@@ -89,6 +89,7 @@ return {
   kbVolumeMute               = "SUPER + SHIFT + M",
   kbBrightnessDown           = "SUPER + F1", -- The focused monitor
   kbBrightnessUp             = "SUPER + F2",
+  kbLock                     = "SUPER + Escape", -- The qs lock screen
   kbSleep                    = "SUPER + SHIFT + L",
   kbLogout                   = { "SUPER + SHIFT + E", "CTRL + ALT + Delete" }, -- Back to the SDDM greeter
   kbReadSelection            = "SUPER + T", -- Reads the selected text aloud; again to stop,

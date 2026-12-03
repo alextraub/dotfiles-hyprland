@@ -1,0 +1,20 @@
+# Stow's default ignore list (a .stow-local-ignore replaces it, so it is repeated here)
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# System files, installed by hand (see DEPENDENCIES.md), never linked
+^/system
