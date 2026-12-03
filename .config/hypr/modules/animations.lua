@@ -22,5 +22,8 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "standar
 
 hl.animation({ leaf = "fade", enabled = true, speed = 6, bezier = "standard" })
 hl.animation({ leaf = "fadeDim", enabled = true, speed = 6, bezier = "standard" })
+-- The qs shell fades the screens itself (the idle dim before it turns them off, the shade before
+-- sleep), so Hyprland's fade on top would only keep the monitors on and drawing a little longer.
+hl.animation({ leaf = "fadeDpms", enabled = false })
 hl.animation({ leaf = "border", enabled = true, speed = 6, bezier = "standard" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" }) -- modules/zoom.lua

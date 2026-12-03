@@ -73,13 +73,31 @@ find /usr/share/icons ~/.local/share/icons ~/.icons -maxdepth 1 -name Sweet-curs
 
 - The two desk monitors are named by their `desc:` strings in `hyprland.lua` (modes and positions) and in `DEFAULT` in `modules/roles.lua` (which one is main, holding workspaces 1-5, and which is side, holding 6-10). Change both on another machine; any other monitor gets its preferred mode.
 - `SUPER + SHIFT + Tab` swaps the screens' roles for the rest of the session. The swap is saved in `~/.local/state/hypr/monitor-roles.json` so it survives `hyprctl reload`, and a fresh login undoes it.
-- `system/sysctl.d/20-quiet-console.conf` keeps kernel errors off the screen (they still reach the journal). Without it the NVIDIA driver's errors on waking from sleep can show as text over the screen. It is not stowed; install it, and apply it without a reboot, with
+- `system/sysctl.d/20-quiet-console.conf` keeps kernel errors off the screen (they still reach the journal). Without it the NVIDIA driver's errors on waking from sleep can show as text over the screen. Stow can't install it (it lives in `/etc`, owned by root), and it is a kernel setting, so it is needed once per machine, not once per user. Install it, and apply it without a reboot, with
 
   ```sh
   sudo install -Dm644 system/sysctl.d/20-quiet-console.conf /etc/sysctl.d/20-quiet-console.conf
   sudo sysctl -p /etc/sysctl.d/20-quiet-console.conf
   ```
 
+  Check it with `sysctl kernel.printk` (the first number should be `3`). Messages kept off the screen are still in `journalctl -k`.
+
+  Text printed before the setting is applied stays on the console until the next reboot, and the kernel shows its suspend console (tty63) during every sleep, so old errors can still flash up after installing it. Reboot, or clear that console with
+
+  ```sh
+  sudo sh -c 'printf "\033[H\033[2J\033[3J" > /dev/tty63'
+  ```
+
+- `system/systemd/systemd-suspend.service.d/20-freeze-session.conf` freezes the user session while the machine sleeps, overriding nvidia-utils' `10-nvidia-no-freeze-session.conf`. Without it Hyprland keeps drawing to displays the NVIDIA driver has already put to sleep, and each frame stalls for 3 s ("Flip event timeout" in `journalctl -k`), adding seconds to every sleep and wake. It assumes `NVreg_UseKernelSuspendNotifiers=1` (check with `grep KernelSuspend /proc/driver/nvidia/params`). Like the sysctl it lives in `/etc` and is needed once per machine:
+
+  ```sh
+  sudo install -Dm644 system/systemd/systemd-suspend.service.d/20-freeze-session.conf /etc/systemd/system/systemd-suspend.service.d/20-freeze-session.conf
+  sudo systemctl daemon-reload
+  ```
+
+  On the next sleep, `journalctl -b | grep "froze unit"` should show `Successfully froze unit 'user.slice'`.
+
+- This machine sleeps with s2idle (`mem_sleep_default=s2idle` on the kernel command line, in `/etc/default/limine`; `cat /sys/power/mem_sleep` shows the active mode in brackets). Deep sleep (S3) doesn't work here. When it was tried, the first sleep woke at once and fell back to s2idle, which then failed in amdgpu ("Unsupported suspend state"), and the second hung the machine. Leave it on s2idle.
 - `modules/env.lua` sets NVIDIA's G-Sync / VRR variables (`__GL_GSYNC_ALLOWED`, `__GL_VRR_ALLOWED`); they do nothing on other GPUs.
 - Colors are pywal16's, read by `wal.lua` from the qs shell's colors file, `~/.config/quickshell/colors.json`, which the `qs` module writes on every `wal` run. Until that file exists (wal hasn't run, or `qs` isn't stowed), `wal.lua` falls back to a few built-in colors.
 - In a running session, apply changes with:
